@@ -2,6 +2,7 @@ import mongoose from "mongoose";
 
 const PortfolioSchema = new mongoose.Schema(
   {
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "User", index: true },
     symbol: { type: String, required: true },
     shares: { type: Number, default: 0 },
     purchasePrice: { type: Number },
